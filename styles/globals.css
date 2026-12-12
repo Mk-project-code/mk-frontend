@@ -1,0 +1,1940 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Tailwind v4's preflight resets html/body/headings the same way our own
+ * rules below do — since this file's hand-written rules load after the
+ * import, they win the cascade and stay the single source of truth for
+ * base typography/color. Tailwind is here only for shadcn/ui's primitives
+ * (dropdown, tabs, sheet, dialog…) and lucide-react icons, not to replace
+ * this design system.
+ */
+
+:root {
+  /*
+   * Palette extracted directly from the .dc.html prototype files (grep
+   * hex counts across *.dc.html) — NOT from MontKailash_Website_Design_Plan.md,
+   * whose green brief (#167A3D/#0C2A1D/#E7F3EA) the prototype ended up not
+   * using. The .dc.html files are the visual source of truth.
+   */
+  --teal: #0f9b8e; /* primary buttons, links, prices, active state */
+  --teal-600: #0c8478; /* hover/active state for teal surfaces */
+  --teal-700: #0a6b61;
+  --deep-navy: #0b3d4a; /* headers, high-emphasis text, gradients */
+  --navy-700: #082e38;
+  --teal-tint: #e3f6f4; /* selected/positive backgrounds, pills */
+  --cream: #f7f8f4; /* page background */
+  --charcoal: #19231d; /* primary text */
+  --dark-gray: #536057; /* secondary text */
+  /* Darkened from the original #8a938c (3.17:1 on white) - failed WCAG AA
+     (4.5:1) for its own documented "tertiary/meta text" purpose at every
+     one of its ~40 sitewide usages. #6b736c measures 4.89:1 on white /
+     4.59:1 on --cream (passes) while staying visibly lighter than
+     --dark-gray's 6.61:1, preserving the 3-tier text hierarchy. */
+  --muted-gray: #6b736c; /* tertiary/meta text */
+  --light-gray: #e5eae6; /* borders */
+  --hairline: #edf1ed; /* faint dividers, table rules */
+  --amber: #c88718;
+  --amber-bg: #fff4d9;
+  --red: #b23a3a;
+  --red-bg: #fce8e8;
+  --blue: #2c6596;
+  --blue-bg: #e8f1f9;
+  --route-blue: #1b4f8c; /* delivery route line/marker */
+  --purple: #6a4b8a;
+  --purple-bg: #f1eaf7;
+
+  --gradient-navy: linear-gradient(135deg, #0b3d4a 0%, #103f4c 55%, #0f9b8e 150%);
+  --gradient-teal: linear-gradient(135deg, #12a89a 0%, #0c8478 100%);
+
+  /* Navy-tinted shadows read as more premium than flat black ones and stay
+     consistent whether they sit on cream or white surfaces. */
+  --shadow-xs: 0 1px 2px rgba(11, 42, 51, 0.06);
+  --shadow-sm: 0 2px 8px rgba(11, 42, 51, 0.07), 0 1px 2px rgba(11, 42, 51, 0.06);
+  --shadow-md: 0 10px 24px rgba(11, 42, 51, 0.1), 0 2px 6px rgba(11, 42, 51, 0.05);
+  --shadow-lg: 0 20px 48px rgba(11, 42, 51, 0.16), 0 4px 12px rgba(11, 42, 51, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(15, 155, 142, 0.22);
+
+  --radius-xs: 6px;
+  --radius-control: 8px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --background: oklch(1 0 0);
+
+  --foreground: oklch(0.145 0 0);
+
+  --card: oklch(1 0 0);
+
+  --card-foreground: oklch(0.145 0 0);
+
+  --popover: oklch(1 0 0);
+
+  --popover-foreground: oklch(0.145 0 0);
+
+  --primary: oklch(0.205 0 0);
+
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.97 0 0);
+
+  --secondary-foreground: oklch(0.205 0 0);
+
+  --muted: oklch(0.97 0 0);
+
+  --muted-foreground: oklch(0.556 0 0);
+
+  --accent: oklch(0.97 0 0);
+
+  --accent-foreground: oklch(0.205 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --border: oklch(0.922 0 0);
+
+  --input: oklch(0.922 0 0);
+
+  --ring: oklch(0.708 0 0);
+
+  --chart-1: oklch(0.87 0 0);
+
+  --chart-2: oklch(0.556 0 0);
+
+  --chart-3: oklch(0.439 0 0);
+
+  --chart-4: oklch(0.371 0 0);
+
+  --chart-5: oklch(0.269 0 0);
+
+  --radius: 0.625rem;
+
+  --sidebar: oklch(0.985 0 0);
+
+  --sidebar-foreground: oklch(0.145 0 0);
+
+  --sidebar-primary: oklch(0.205 0 0);
+
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+
+  --sidebar-accent: oklch(0.97 0 0);
+
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+
+  --sidebar-border: oklch(0.922 0 0);
+
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/*
+ * shadcn/ui components (Button, DropdownMenu, Tabs, Sheet, Popover…) read
+ * these tokens, not our own --teal/--deep-navy names. Remapped to the
+ * MontKailash palette so those primitives render on-brand instead of
+ * shadcn's default neutral gray theme.
+ */
+:root {
+  /* Deliberately white, not --cream: shadcn components use --background as
+     the elevated/active surface (e.g. Tabs' selected pill) against
+     --muted's receded track. --muted is --cream, so if --background were
+     also --cream the active pill would be invisible against its own
+     track. Actual page background is still set directly on html/body
+     above, unaffected by this token. */
+  --background: #ffffff;
+  --foreground: var(--charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--charcoal);
+  --popover: #ffffff;
+  --popover-foreground: var(--charcoal);
+  --primary: var(--teal);
+  --primary-foreground: #ffffff;
+  --secondary: var(--teal-tint);
+  --secondary-foreground: var(--teal-700);
+  --muted: var(--cream);
+  --muted-foreground: var(--dark-gray);
+  --accent: var(--teal-tint);
+  --accent-foreground: var(--teal-700);
+  --destructive: var(--red);
+  --border: var(--light-gray);
+  --input: var(--light-gray);
+  --ring: var(--teal);
+  --chart-1: #0f9b8e;
+  --chart-2: #2c6596;
+  --chart-3: #6a4b8a;
+  --chart-4: #c88718;
+  --chart-5: #0b3d4a;
+  --radius: 10px;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--charcoal);
+  --sidebar-primary: var(--teal);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--teal-tint);
+  --sidebar-accent-foreground: var(--teal-700);
+  --sidebar-border: var(--light-gray);
+  --sidebar-ring: var(--teal);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  /* Generic fallback only — --font-work-sans isn't in scope this high up
+     the tree (see .mk-app-font below), so this resolves to system-ui. */
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* The real, branded font-family — applied on _app.js's root div, which is
+   where next/font's --font-work-sans variable actually exists. */
+.mk-app-font {
+  font-family: var(--font-work-sans), "Work Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Dashboard shell only (DashboardSidebar/DashboardHeader/DashboardContent)
+   - not applied site-wide. See pages/_app.js's poppins font instance. */
+.dashboard-font {
+  font-family: var(--font-poppins), "Poppins", var(--font-work-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--teal-tint);
+  color: var(--navy-700);
+}
+
+/* Thin, brand-colored scrollbars for horizontally-scrolling rails and
+   admin tables — the default OS scrollbar reads as unfinished. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--light-gray) transparent;
+}
+
+*::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--light-gray);
+  border-radius: var(--radius-pill);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-gray);
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--deep-navy);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--charcoal);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* Navbar.js's top row: logo | centered search | icon cluster pinned to the
+   right corner - matching DashboardHeader.js's icons-in-the-corner layout
+   on the overview page instead of Navbar's old logo+icons-then-store+search
+   arrangement. A 3-column grid (not flex) is what actually centers the
+   search regardless of how wide the logo vs. icon cluster are: two equal
+   1fr tracks absorb the leftover space symmetrically around the fixed
+   center column, so the search box stays visually centered on the row even
+   though "logo" and "icons" are different widths. */
+.mk-topbar {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 520px) 1fr;
+  align-items: center;
+}
+
+/* Applied on the homepage (Navbar.js's isHome), which omits
+   .mk-topbar-center entirely (its own hero already has a search box) -
+   without this, the 3-column grid above still reserves the center
+   track's width, leaving a dead gap between the logo and icon cluster. */
+.mk-topbar-no-center {
+  grid-template-columns: 1fr auto;
+}
+
+.mk-topbar-logo {
+  display: flex;
+  flex: none;
+}
+
+.mk-topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.mk-topbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-self: end;
+}
+
+/* Mobile-only replacement for the full topbar on every page except Home
+   (Navbar.js's isHome check) - matches the mobile app's MkScreenHeader
+   (back arrow + title, no icon cluster) used on every screen it pushes to
+   that isn't Home. Hidden by default/on desktop; shown only inside the
+   767px block below. */
+.mk-subpage-header {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Only ever applied to .mk-topbar (display:grid via its own rule above) -
+     this just needs to win the cascade at this width, not redeclare a
+     generic display value. */
+  .mk-hide-mobile {
+    display: none;
+  }
+
+  .mk-subpage-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+  }
+
+  .mk-subpage-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border: none;
+    background: transparent;
+    color: var(--deep-navy);
+    border-radius: 50%;
+    cursor: pointer;
+    margin-left: -6px;
+  }
+
+  .mk-subpage-back:hover {
+    background: var(--teal-tint);
+  }
+
+  .mk-subpage-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--deep-navy);
+    margin: 0;
+    /* Allow up to 2 lines before truncating, instead of a single-line
+       ellipsis - short titles (Shop, Orders & Receipts...) still render on
+       one line, but a long product name on the detail page now wraps and
+       shows in full rather than cutting off mid-word as "...Cartri...". */
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    word-break: break-word;
+  }
+
+  .mk-subpage-action {
+    flex: none;
+    margin-left: auto;
+  }
+
+  /* Every page below already renders its own <h1> repeating the same text
+     now shown in .mk-subpage-title above (Navbar.js's `title` prop) - on
+     desktop that h1 is still the only title shown (the subpage header is
+     mobile-only), so this only hides the duplicate at the same width the
+     subpage header appears. !important is required here specifically
+     because pages/account/rewards.js's heading sets its own inline
+     `display: "flex"` (for the Gift icon + text row) - a plain class rule
+     can never win over an inline style, so without !important that one
+     page's "duplicate" h1 stayed visible on mobile regardless of this
+     rule. */
+  .page-heading-mobile-dup {
+    display: none !important;
+  }
+}
+
+/* DashboardHeader.js's own logo - only ever shown at <=767px (see the
+   767px block below), where DashboardSidebar.js's logo is hidden via
+   .account-sidebar-shell. Desktop already has DashboardSidebar's copy
+   visible, so this one stays hidden there to avoid two MK logos on
+   screen at once. */
+.dashboard-header-logo {
+  display: none;
+}
+
+/* Mobile default: topbar (logo+icons) stays in normal flow above the
+   greeting, so it needs its own bottom margin - the desktop override
+   below zeroes this out since that layout pins the topbar absolutely
+   instead. */
+.dashboard-header-topbar {
+  margin-bottom: 18px;
+}
+
+/* On desktop the logo above is hidden (DashboardSidebar.js already shows
+   one), so .dashboard-header-topbar holds nothing but the right-aligned
+   icon cluster - left as a normal row it still reserves a full-width
+   empty band above the greeting. Pinning it into the header's own
+   top-right corner instead removes that reserved height so "Good
+   evening, ..." starts right under the page's own top padding, not an
+   extra ~40px lower. Mobile keeps the topbar in normal flow (it has the
+   logo to lay out too), so this only applies above the 767px block's
+   breakpoint. */
+@media (min-width: 768px) {
+  .dashboard-header {
+    position: relative;
+  }
+
+  .dashboard-header-topbar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-bottom: 0;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--deep-navy);
+  color: white;
+  padding: var(--space-2) var(--space-4);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  transition:
+    filter 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s var(--ease-out);
+}
+
+button {
+  font-family: inherit;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-xs);
+}
+
+input:not([type]):focus,
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: var(--shadow-focus);
+}
+
+::placeholder {
+  color: var(--muted-gray);
+}
+
+/* ---------------------------------------------------------------------
+ * Shared component classes. These replace one-off inline style objects
+ * that used to be duplicated per page — same visual language everywhere
+ * a card, stat, table, badge or form control shows up.
+ * ------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  padding: 13px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 13px;
+  border-radius: var(--radius-xs);
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+  box-shadow: 0 1px 2px rgba(11, 42, 51, 0.08);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--teal-600);
+  filter: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  background: white;
+  border-color: var(--light-gray);
+  color: var(--dark-gray);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--muted-gray);
+  color: var(--charcoal);
+  filter: none;
+}
+
+.btn-dark {
+  background: var(--deep-navy);
+  color: #fff;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: var(--navy-700);
+  filter: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--dark-gray);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--cream);
+  color: var(--charcoal);
+  filter: none;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chip-instock {
+  background: var(--teal-tint);
+  color: var(--teal-700);
+}
+
+.chip-low {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.chip-unknown {
+  background: var(--light-gray);
+  color: var(--dark-gray);
+}
+
+.chip-out {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+/* Generic success/danger chips - same visual language as the stock chips
+   above, reused for admin surfaces that aren't stock-status-specific
+   (login activity result, customer/staff account status, etc). */
+.chip-success {
+  background: var(--teal-tint);
+  color: var(--teal-700);
+}
+
+.chip-danger {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.card-pad {
+  padding: var(--space-6);
+}
+
+/* Product detail page's sanitized description (pages/products/[id].js,
+   lib/productDisplay.js's sanitizeDescriptionHtml) - the OCS catalogue's
+   description columns carry real <p>/<br>/<ul> markup, which needs at
+   least this much styling or paragraphs/list items run together with no
+   spacing and bullets render with no visible marker. */
+.product-description {
+  text-align: justify;
+}
+.product-description p {
+  margin: 0 0 10px;
+}
+.product-description p:last-child {
+  margin-bottom: 0;
+}
+.product-description ul,
+.product-description ol {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.product-description li {
+  margin-bottom: 4px;
+}
+
+.card-interactive {
+  transition:
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.card-interactive:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: rgba(15, 155, 142, 0.3);
+}
+
+/* Stat tiles (admin + account dashboards) */
+.stat-tile {
+  background: #fff;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  padding: var(--space-4);
+}
+
+.stat-tile-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dark-gray);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.stat-tile-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--deep-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section headers: title on the left, an optional action link on the right */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-700);
+}
+
+.eyebrow-on-dark {
+  color: #9fe0d8;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: var(--space-4) 0;
+}
+
+/* Gradient surfaces (hero banners, membership panels) */
+.surface-navy {
+  background: var(--gradient-navy);
+  color: #fff;
+}
+
+.surface-teal {
+  background: var(--gradient-teal);
+  color: #fff;
+}
+
+/* Homepage hero (SignedOutHome in pages/index.js) - padding split out of
+   its inline style, same reason as .membership-banner below: an inline
+   style always wins over a stylesheet rule regardless of media query, so
+   the mobile override just below only works once the desktop-tuned value
+   itself lives in CSS instead of inline. Without a smaller mobile value,
+   the 44px side padding alone ate ~88px of a ~375px viewport, squeezing
+   the hero search box's placeholder down to a couple of legible words. */
+.mk-hero {
+  padding: 48px 44px;
+}
+
+@media (max-width: 767px) {
+  .mk-hero {
+    padding: 28px 20px 32px;
+  }
+}
+
+/* The membership banner's padding/gap (DashboardContent.js) - split out
+   of its inline style so mobile can get a taller, more spacious card
+   (matching the reference design) instead of the desktop-tuned tight
+   padding it was inheriting. */
+.membership-banner {
+  padding: 26px 28px;
+  gap: 36px;
+}
+
+.membership-points-card {
+  width: 150px;
+}
+
+@media (max-width: 767px) {
+  /* Matches the mobile app's own membership card: text + points card stay
+     side by side in one row even at phone width (the app never stacks
+     them), so this only tightens spacing and shrinks the card - it does
+     NOT switch to a stacked/column layout like the old design did via
+     flex-wrap. */
+  .membership-banner {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .membership-points-card {
+    width: 118px;
+    padding: 10px !important;
+  }
+
+  .membership-tier-name {
+    font-size: 17px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* Form controls */
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dark-gray);
+  margin-bottom: 6px;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--light-gray);
+  background: #fff;
+  font-size: 14px;
+  color: var(--charcoal);
+}
+
+.input:hover {
+  border-color: var(--muted-gray);
+}
+
+/* <select> variant of .input (e.g. ProductFilters.js's "Sort by") - the
+   native OS dropdown arrow renders inconsistently across browsers and
+   collided with the option text at the default .input padding. This drops
+   the native arrow and draws one consistent chevron on the right, with
+   enough right padding that the longest option ("Price: High to Low")
+   never runs under it. */
+.input-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23536057' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+/* Two-thumb range slider (see components/DualRangeSlider.jsx) - two
+   overlaid native <input type="range"> elements, each pointer-events:none
+   on its own track so a click never lands on the wrong thumb, with only
+   the thumb pseudo-element itself re-enabled. A plain track + fill div
+   sits behind both for the visual rail/highlighted-span. */
+.dual-range {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.dual-range-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--light-gray);
+}
+
+.dual-range-fill {
+  position: absolute;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--teal);
+}
+
+.dual-range input[type="range"] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.dual-range input[type="range"]:focus-visible {
+  outline: none;
+}
+
+.dual-range input[type="range"]::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.dual-range input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid #fff;
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.dual-range input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--shadow-focus);
+}
+
+.dual-range input[type="range"]::-moz-range-track {
+  background: transparent;
+}
+
+.dual-range input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid #fff;
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+}
+
+.dual-range input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: var(--shadow-focus);
+}
+
+/* Round icon buttons used in header chrome (search, bell, heart, cart) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--dark-gray);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: var(--cream);
+  color: var(--deep-navy);
+  filter: none;
+}
+
+.icon-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--teal);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* DashboardHeader.js's avatar trigger - shared by the desktop dropdown
+   (identity + sign out only) and the mobile Sheet trigger (full account
+   nav, since DashboardSidebar is hidden there). Only one of the two is
+   ever visible at a time - see the breakpoint block below. */
+.account-avatar-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 4px 6px 4px 4px;
+  border-radius: 20px;
+}
+
+.account-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--route-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex: none;
+}
+
+/* Sidebar nav (admin + account) */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dark-gray);
+  white-space: nowrap;
+}
+
+.sidebar-link:hover {
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+.sidebar-link.active {
+  background: var(--teal-tint);
+  color: var(--teal-700);
+}
+
+/* Base layout, moved here from an inline style on the <aside> itself in
+   AccountNav.js - has to be a real CSS rule (not inline) so the
+   @media (max-width: 767px) override below can win; an inline style always
+   beats a stylesheet rule regardless of specificity/media query. */
+.account-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 90px;
+}
+
+/* AccountNav only (not AdminNav, which stays teal) - matches the
+   dashboard mockup's blue accent for its sidebar. */
+.account-sidebar .sidebar-link.active {
+  background: var(--blue-bg);
+  color: var(--route-blue);
+}
+
+/* Compact the account sidebar links so the whole nav (plus the Refer /
+   Need-help cards below it) fits in a full-screen viewport without
+   scrolling. Scoped to .account-sidebar so AdminNav is untouched. */
+.account-sidebar .sidebar-link {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.sidebar-link svg {
+  flex: none;
+}
+
+/* Tables (admin lists) */
+.table-wrap {
+  background: #fff;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.table-wrap-scroll {
+  overflow-x: auto;
+}
+
+.compare-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .compare-scroll-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--dark-gray);
+    margin-bottom: 8px;
+  }
+}
+
+table.mk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table.mk-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dark-gray);
+  font-weight: 700;
+  padding: 12px 16px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--light-gray);
+  white-space: nowrap;
+}
+
+table.mk-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+
+table.mk-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.mk-table tbody tr:hover {
+  background: var(--cream);
+}
+
+/* Numeric columns (price, counts, qty, revenue…) - left-aligned,
+   non-tabular digits are one of the fastest "unpolished data table"
+   tells: a column of numbers is meant to be scanned/compared vertically,
+   which only works right-aligned with digits that don't shift width
+   per-character. Apply to every numeric <th>/<td> in a .mk-table. */
+.mk-table .num-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty states */
+.empty-state {
+  text-align: center;
+  padding: var(--space-12) var(--space-4);
+  color: var(--dark-gray);
+}
+
+.empty-state-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--teal-tint);
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+}
+
+/* Toast stack - see lib/ToastContext.js. Bottom-right on desktop; bottom-
+   center on mobile, lifted clear of the fixed tab bar (see that
+   breakpoint's own comment on why content needs real clearance there). */
+.mk-toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.mk-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 40px));
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--charcoal);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  animation: mk-toast-in 160ms var(--ease-out);
+}
+
+.mk-toast-error {
+  background: var(--red);
+}
+
+.mk-toast span {
+  flex: 1;
+}
+
+.mk-toast-close {
+  flex: none;
+  display: flex;
+  background: none;
+  border: none;
+  padding: 2px;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+}
+
+.mk-toast-close:hover {
+  color: #fff;
+}
+
+@keyframes mk-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .mk-toast-stack {
+    right: 12px;
+    left: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    align-items: center;
+  }
+}
+
+/* Footer */
+.mk-footer {
+  background: var(--teal-700);
+  color: #cfe3e0;
+  margin-top: var(--space-16);
+}
+
+.mk-footer a {
+  color: #cfe3e0;
+}
+
+.mk-footer a:hover {
+  color: #fff;
+}
+
+.mk-footer-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #bfe3da;
+  margin-bottom: 14px;
+}
+
+/* Just Logo/tagline + Our stores now (Shop/Account link columns were
+   dropped - see Footer.js's comment). space-between (not a 1fr 1fr grid
+   split) so Our Stores sits at the actual right edge of the container with
+   its own natural width, instead of starting at the horizontal midpoint
+   with a big empty gap before its content. Wraps to stacked full-width
+   rows on mobile on its own once the two blocks no longer fit side by
+   side - no separate override needed. */
+.mk-footer-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.mk-footer-grid > * {
+  min-width: 240px;
+}
+
+@media (max-width: 767px) {
+  .mk-footer-grid {
+    gap: 28px;
+  }
+}
+
+/* Reusable two-column admin layout (product360, items detail, etc.) -
+   collapses to one column below tablet width instead of squeezing two
+   fixed 1fr columns on a phone. Part of the admin responsiveness pass -
+   see components/AdminShell.js's comment. */
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Grid items default to min-width: auto, so a child whose content refuses
+   to shrink (e.g. a long, space-less value like a comma-separated terpene
+   list) can force its whole 1fr track - and everything after it, all the
+   way out to <body> - wider than the viewport, independent of the
+   column-collapse breakpoint below. This is what actually caused
+   /products/[id]'s "Cannabinoids & terpenes" card to overflow on phones. */
+.grid-2-col > * {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .grid-2-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Same as .grid-2-col but three equal columns (product detail's
+   Cannabinoids/Description/Product facts row) - collapses to one column
+   on phones, two on tablets, same overflow-safety min-width fix. */
+.grid-3-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.grid-3-col > * {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .grid-3-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid-3-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fixed-width sidebar + content (search filters, account nav) - collapses
+   to a single column below tablet width instead of squeezing a fixed
+   200-220px sidebar next to unreadable content on a phone. Sidebar width
+   is a CSS var so both call sites (search.js's 200px filter rail,
+   account/index.js's 220px account nav) can share one class. */
+.sidebar-content-grid {
+  display: grid;
+  grid-template-columns: var(--sidebar-width, 220px) 1fr;
+}
+
+@media (max-width: 767px) {
+  .sidebar-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Each caller sets its own inline `gap` (desktop column-gap between the
+     filter sidebar and the content column, tuned for a 2-column layout) -
+     that becomes a row-gap once this collapses to a single stacked column
+     on mobile, and pages/products/index.js in particular can stack 3
+     sections there (search bar, filters trigger, content), so the same
+     desktop value compounded into a much larger gap than intended between
+     each. !important is the only way to win over an inline style from
+     here. */
+  .sidebar-content-grid {
+    gap: 14px !important;
+  }
+}
+
+/* ProductFilters renders twice - once always in the DOM for desktop, once
+   inside a Sheet drawer for mobile (see ProductFilters.js) - these two
+   classes are the only thing deciding which copy is visible at a given
+   width, so both must resolve to no-ops above 767px. */
+.filters-mobile-trigger {
+  display: none;
+}
+
+.shop-mobile-search {
+  display: none;
+}
+
+.shop-mobile-disclaimer {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .filters-desktop-wrap {
+    display: none;
+  }
+
+  /* Tighter top/bottom padding than the desktop-tuned --space-8/60px -
+     this page can stack search + filters-trigger + disclaimer + heading
+     above the grid on mobile, so the same desktop spacing compounded into
+     excess whitespace before the product grid even started. */
+  .shop-main {
+    padding-top: 14px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .shop-mobile-search {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .filters-mobile-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    background: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .shop-mobile-disclaimer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--amber-bg);
+    color: #8a6110;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    font-size: 11.5px;
+    text-align: center;
+  }
+}
+
+/* /products' main grid (pages/products/index.js). Desktop: auto-fill so the
+   column count flexes with the available width. Mobile: the mobile app's
+   shop_screen.dart always shows exactly 2 columns, never 1 - auto-fill's
+   220px minimum would otherwise collapse to a single full-width column on
+   a ~375px phone, which read as a plain stacked list instead of a grid. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-6);
+}
+
+/* 1fr columns default to an automatic minimum size equal to their
+   content's min-content width, not their fair share of the row - a grid
+   item with wide-enough content (e.g. ProductCard.js's `compare` checkbox
+   row, only present on /search and /compare, not /products) can force its
+   whole column past the fraction it was given, blowing the grid wider than
+   its container. min-width: 0 here is the standard fix (same pattern
+   already used by .dashboard-body-grid > * / .dashboard-lower-grid > *
+   elsewhere in this file) - it was just missed for this grid, which is
+   exactly why /search's cards rendered far wider than /products' despite
+   sharing the same .product-grid class and breakpoint. */
+.product-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* ProductCard.js (non-compact) at 2-up phone width - tighter padding so
+     the card's text has room in half the grid width it gets on desktop,
+     and the price+Add row stacks (full-width Add button below the price)
+     instead of staying side-by-side, matching the mobile app's own
+     full-width Add button under the price in shop_screen.dart's
+     ProductCard. */
+  .product-card {
+    padding: 10px !important;
+    gap: 6px !important;
+  }
+
+  .product-card-buy-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px;
+  }
+
+  .product-card-add-btn {
+    width: 100%;
+    padding: 8px !important;
+  }
+
+  /* PurchaseInsights.js's Purchase Frequency / Categories pair - always
+     inline-styled as two columns, with no responsive rule of its own, so
+     at phone width the two charts cramped into half-width each instead of
+     stacking. !important needed to win over the component's own inline
+     style, same reasoning as .page-heading-mobile-dup above. */
+  .purchase-insights-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
+/* Main content + narrower side rail (account dashboard's activity feed +
+   summary card, etc.) - same collapse behavior as the grids above. */
+.content-rail-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+}
+
+@media (max-width: 767px) {
+  .content-rail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* The PDP's price-comparison card stays sticky even after
+     .content-rail-grid collapses to one column - a pinned element
+     floating over full-width content below it, not just a maybe. */
+  .price-compare-card {
+    position: static;
+    top: auto;
+  }
+}
+
+/* Account dashboard body: a wider main column than .content-rail-grid so
+   the Recent Order + Price Alerts right rail stays narrow and Purchase
+   Insights + Your Favorites get room to sit in a proper horizontal row. */
+.dashboard-body-grid {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr;
+  align-items: start;
+}
+
+.dashboard-body-grid > * {
+  min-width: 0;
+}
+
+/* Purchase Insights (wider) + Your Favorites, side by side within the
+   main column - collapses to stacked on narrower screens. */
+.dashboard-lower-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.dashboard-lower-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .dashboard-body-grid,
+  .dashboard-lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Once the grid collapses to a single column, children stack in DOM
+     order - .dashboard-main-col (Buy again/Purchase Insights/Favorites)
+     comes first in the markup so it keeps the wide desktop column, which
+     put it above Recent order on mobile. Reordering here (desktop-only
+     grid-column widths untouched) puts Recent order first, like the
+     mobile app's own home screen. */
+  .dashboard-main-col {
+    order: 2;
+  }
+
+  .dashboard-side-col {
+    order: 1;
+  }
+}
+
+/* Navbar */
+.mk-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+  color: var(--dark-gray);
+  font-weight: 600;
+}
+
+.mk-nav-link:hover {
+  color: var(--charcoal);
+}
+
+.mk-nav-link.active {
+  color: var(--teal-700);
+  border-bottom-color: var(--teal);
+}
+
+.mk-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 180px;
+  /* White + a visible mid-gray border + a soft shadow, not the near-white
+     cream fill this used to have - that sat almost flush against the
+     navbar's own solid white background, so the field's edges were hard
+     to see at rest (only :focus-within stood out). */
+  background: #fff;
+  border: 1.5px solid var(--muted-gray);
+  border-radius: var(--radius-pill);
+  padding: 0 6px 0 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+.mk-search:focus-within {
+  border-color: var(--teal);
+  background: #fff;
+}
+
+.mk-search input {
+  flex: 1;
+  /* On narrow rows (mobile navbar's store-picker + search sharing one line,
+     the hero search box) the input can end up too tight for its own
+     placeholder - a bare native <input> hard-clips overflowing text
+     mid-character with no ellipsis, which reads as broken rendering rather
+     than "just a short field". Ellipsis makes any truncation look
+     intentional. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 14px;
+  outline: none;
+  /* Explicit, not inherited - this input's own background is always white
+     (see .mk-search above), but the box gets placed on both light
+     sections (Navbar) and dark ones (the homepage hero's .surface-navy,
+     which sets color:#fff on everything inside it) - inheriting that
+     white text color onto a white input made whatever you typed
+     invisible. Never depend on the surrounding section's text color
+     again. */
+  color: var(--charcoal);
+}
+
+/* Overrides the site-wide input:focus rule above (its box-shadow, not just
+   .mk-search:focus-within's own, was the actual source of the glow here -
+   that generic selector is more specific than `.mk-search input` alone, so
+   it still won even with .mk-search:focus-within's box-shadow removed). */
+.mk-search input:focus {
+  box-shadow: none;
+}
+
+.mk-search button {
+  background: var(--deep-navy);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Desktop keeps the "Search" text label; the icon rendered alongside it
+   (SearchAutocomplete.js) only appears once the mobile override below
+   swaps to an icon-only button. */
+.mk-search-submit-icon {
+  display: none;
+}
+
+.mk-search button:hover {
+  background: var(--navy-700);
+  filter: none;
+}
+
+/* Compact, icon-only-submit variant for DashboardHeader.js's inline search
+   (search + icons in one row, matching dashboard.jpeg's mockup) - lighter
+   fill, no border, small circular submit button instead of a text button. */
+.mk-search-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 180px;
+  background: var(--light-gray);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0 6px 0 16px;
+}
+
+.mk-search-inline input {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 13.5px;
+  outline: none;
+  /* Same reasoning as .mk-search input above - never rely on inherited
+     text color, regardless of what section this ends up placed in. */
+  color: var(--charcoal);
+}
+
+/* Same override as .mk-search input:focus above - the site-wide
+   input:focus rule is more specific than `.mk-search-inline input` alone. */
+.mk-search-inline input:focus {
+  box-shadow: none;
+}
+
+.mk-search-inline button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  color: var(--dark-gray);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  flex: none;
+}
+
+.mk-search-inline button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.mk-disclaimer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--amber-bg);
+  color: #8a6110;
+  padding: 7px 24px;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  /* Mobile shows only "Prices shown for MontKailash {store}." - the full
+     legal sentence ahead of it was wrapping across 2-3 lines on a phone. */
+  .mk-disclaimer-full {
+    display: none;
+  }
+
+  /* /products (Shop) renders its own copy of this bar further down the
+     page instead (pages/products/index.js, .shop-mobile-disclaimer) - see
+     Navbar.js's comment on .mk-disclaimer-shop. */
+  .mk-disclaimer-shop {
+    display: none;
+  }
+}
+
+/*
+ * Desktop top nav vs. mobile bottom tab bar — MontKailash.dc.html toggles
+ * these via showDesktopNav/showMobileTabBar (viewport-driven). CSS media
+ * queries do the same job here since there's no server-side viewport check.
+ */
+.mk-desktop-nav {
+  display: flex;
+}
+
+.mk-mobile-tabbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mk-desktop-nav {
+    display: none;
+  }
+
+  /* AccountNav's full ~14-item sidebar + promo cards previously had no
+     mobile treatment at all, so it stacked in full above the actual page
+     content on every /account* page - on top of the fixed MobileTabBar
+     below, which is the real mobile nav for these pages. */
+  .account-sidebar {
+    display: none;
+  }
+
+  /* AccountNav's own .account-sidebar hides above, but DashboardSidebar
+     also renders an MK-logo row above it that isn't part of AccountNav -
+     hiding only the nav left an orphaned logo floating above the header
+     on mobile. DashboardHeader.js now renders its own logo in its top bar
+     (see that file), so branding isn't lost on mobile - just no longer
+     duplicated via this sidebar copy. */
+  .account-sidebar-shell {
+    display: none;
+  }
+
+  .dashboard-header-logo {
+    display: flex;
+  }
+
+  /* Wishlist/heart icon now stays visible in the top icon row at every
+     width (both DashboardHeader.js and Navbar.js) - MobileTabBar.js no
+     longer has its own "Saved" tab (replaced with "Shop"), so this is the
+     only way to reach /account/wishlist on mobile, matching how desktop
+     has always surfaced it. */
+
+  /* Live chat is still a "coming soon" placeholder (see
+     DashboardHeader.js's own comment) - dropping it from the mobile top
+     bar too keeps that row to bell + cart + account, matching the design
+     reference's minimal mobile header instead of the desktop's full
+     5-icon cluster. */
+  .chat-icon-btn {
+    display: none;
+  }
+
+  .dashboard-header-icons {
+    gap: 18px;
+  }
+
+  /* Below 767px DashboardSidebar's left nav is hidden (see
+     .account-sidebar-shell above) and this compact sign-out-only dropdown
+     goes with it - MobileTabBar's "Account" tab opens the full account
+     Sheet instead (see DashboardHeader.js/MobileTabBar.js), so mobile
+     keeps exactly one way to reach Orders/Rewards/etc., not two. */
+  .account-menu-desktop-trigger {
+    display: none;
+  }
+
+  .mk-mobile-tabbar {
+    display: flex;
+  }
+
+  /* Below 767px the 3-column desktop grid (logo | centered search | icons)
+     doesn't have room for a true center column, so this switches to a
+     2-row layout instead: logo+icons share a top row (same corners as
+     desktop - logo left, icons right), and the store-pill+search drops to
+     its own full-width row underneath. */
+  .mk-topbar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo icons"
+      "center center";
+    row-gap: 10px;
+  }
+
+  .mk-topbar-logo {
+    grid-area: logo;
+  }
+
+  .mk-topbar-icons {
+    grid-area: icons;
+  }
+
+  .mk-topbar-center {
+    grid-area: center;
+  }
+
+  /* Overrides the "logo icons" / "center center" areas above - no center
+     row to reserve space for once .mk-topbar-center is omitted entirely
+     (homepage only, see Navbar.js's isHome). */
+  .mk-topbar-no-center {
+    grid-template-areas: "logo icons";
+    row-gap: 0;
+  }
+
+  /* The "Search" text button (.mk-search's default variant - Navbar's top
+     search and the homepage hero search) was the other half of the
+     squeeze alongside the store-picker pill above: an 18px-padded text
+     label doesn't shrink, so it kept claiming the same ~70-90px on a
+     phone that the input needed. Collapsing it to the icon-only circular
+     button .mk-search-inline already used successfully in
+     DashboardHeader's search (also full-width, also mobile-first) gives
+     the input nearly the whole row. The label (SearchAutocomplete.js)
+     stays in the DOM off-screen rather than display:none, so the button's
+     accessible name is still "Search", not blank. */
+  .mk-search button {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mk-search-submit-icon {
+    display: block;
+  }
+
+  .mk-search-submit-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .timeline-step {
+    width: 48px;
+  }
+
+  /* Each page's own bottom padding (64-90px on #main-content) was sized
+     to roughly match the tab bar's own height with no real buffer - on
+     a page whose primary CTA sits right at the end of its content (e.g.
+     /cart's "Checkout" button, right before the footer), that CTA's
+     natural scroll resting position landed exactly under the fixed tab
+     bar: invisible, and unclickable (elementFromPoint at its center hit
+     the tab bar, not the button). Reserving real clearance at the very
+     end of the document - after the footer, not just after <main> -
+     guarantees anything above it can always be scrolled clear instead. */
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+/*
+ ---break---
+ */
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+/*
+ ---break---
+ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
